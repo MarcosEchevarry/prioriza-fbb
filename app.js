@@ -374,7 +374,7 @@ function rSimulado() {
   const v = $('#view'), s = S.sim;
   if (!s) {
     v.innerHTML = `<div class="card"><h2>Simulado no formato da prova</h2>
-     <p>60 questões, 2 horas, aprovação com 70% (42 acertos). As questões seguem os pesos estimados de cada disciplina e priorizam as que você viu há mais tempo. O gabarito só aparece no fim, como na prova.</p>
+     <p>60 questões, 2 horas, aprovação com 70% (42 acertos). Na prova real você pode usar calculadora comum ou HP12C. As questões seguem os pesos estimados de cada disciplina e priorizam as que você viu há mais tempo. O gabarito só aparece no fim, como na prova.</p>
      <div class="acts"><button class="btn" id="st">Começar simulado</button></div></div>
      <div class="card"><h2>Histórico</h2>${S.sims.length ? `<table><thead><tr><th>Data</th><th>Acertos</th><th>Resultado</th><th>Tempo</th></tr></thead><tbody>${S.sims.slice().reverse().map(x => `<tr><td>${new Date(x.t).toLocaleDateString('pt-BR')}</td><td class="n">${x.ok}/${x.n} · ${pct(x.ok / x.n)}</td><td>${x.ok / x.n >= .7 ? '<span class="st ok">aprovado</span>' : '<span class="st bad">abaixo de 70%</span>'}</td><td class="n">${x.min} min</td></tr>`).join('')}</tbody></table>` : '<p class="mut">Nenhum simulado feito ainda.</p>'}</div>`;
     $('#st').onclick = () => { buildSim(); rSimulado(); };
@@ -475,11 +475,20 @@ function rBanco() {
 // ---------- FONTES
 function rFontes() {
   const lk = (u, t) => `<a href="${u}" target="_blank" rel="noopener">${t}</a>`;
-  $('#view').innerHTML = `<div class="card"><h2>Sobre a prova</h2><p>FBB-100 (Correspondente Completo + LGPD), da Febraban: <b>60 questões</b> de múltipla escolha, <b>2 horas</b>, aprovação com <b>pelo menos 70%</b>, 2 tentativas em até 90 dias, certificado válido por <b>3 anos</b>. Prova online, com câmera e microfone.</p>
-   <p class="note">As questões e os resumos deste app foram escritos a partir das normas oficiais listadas abaixo, conferidas em dezembro de 2026. Não são questões reais da prova. As regras do consignado do INSS (prazo máximo, cartões, carência) mudaram várias vezes em 2025 e 2026: confira a regra vigente antes de operar.</p></div>
+  $('#view').innerHTML = `<div class="card"><h2>Sobre a prova</h2><p>FBB-100 (Correspondente Completo + LGPD), da Febraban: questões de múltipla escolha com <b>4 alternativas</b>, <b>2 horas</b>, aprovação com <b>pelo menos 70%</b>, 2 tentativas em até 90 dias, certificado válido por <b>3 anos</b> e publicado na CRCP. A página da Febraban informa <b>60 questões</b>; o conteúdo programático (versão de março/2024) ainda fala em 50. O simulado do app usa 60.</p>
+   <h3>Regras do regulamento (versão 03/2025)</h3><ul class="tlist sm">
+    <li>Só pode ser feita em <b>computador ou notebook</b>, com câmera e microfone. Celular ou tablet bloqueiam a prova.</li>
+    <li>Pode usar <b>calculadora comum ou HP12C</b>, mostrada à câmera na identificação. Calculadora científica e aplicativo de celular não são permitidos.</li>
+    <li>Sem consulta a materiais ou pessoas, sem fone de ouvido, sem ler as questões em voz alta, sem sair da tela da prova e sem desviar o olhar ou mudar de lugar.</li>
+    <li>Tenha em mãos documento oficial com foto. Queda de energia ou de internet <b>conta como tentativa</b>.</li>
+    <li>Aprovações passam por auditoria em até 3 dias úteis. No fim, você vê o percentual de acerto por tema, mas não o gabarito.</li>
+    <li>Recurso de questão por e-mail (contato@febrabaneducacao.com), respondido em até 7 dias úteis.</li>
+    <li>Desistência com reembolso em até 7 dias da inscrição, se a prova não tiver sido iniciada.</li>
+   </ul>
+   <p class="note">As questões e os resumos deste app foram escritos a partir do conteúdo programático oficial e das normas listadas abaixo, conferidas em dezembro de 2026. Não são questões reais da prova. As regras do consignado do INSS e dos servidores federais (margem, prazo máximo, cartões) mudaram várias vezes em 2025 e 2026: confira a regra vigente antes de operar.</p></div>
   <div class="card"><h2>Material oficial e gratuito</h2>
    <table><thead><tr><th>Fonte</th><th>Login?</th><th>Para quê</th></tr></thead><tbody>
-    <tr><td>${lk('https://febrabaneducacao.com.br/certificacoes/correspondentes/fbb100-correspondente-completo-lgpd', 'Página da FBB100 (Febraban Educação)')}</td><td>Não</td><td>Inscrição e PDF “Conteúdo da prova”</td></tr>
+    <tr><td>${lk('https://febrabaneducacao.com.br/certificacoes/correspondentes/fbb100-correspondente-completo-lgpd', 'Página da FBB100 (Febraban Educação)')}</td><td>Não</td><td>Inscrição, PDF “Conteúdo da prova” e regulamento</td></tr>
     <tr><td>${lk('https://www.traderbrasil.com/blog/downloads/resumo-fbb100-febraban.pdf', 'Resumo FBB-100 em PDF (TraderBrasil)')}</td><td>Não</td><td>Revisão rápida, 10 páginas</td></tr>
     <tr><td>${lk('https://simulados.topinvest.com.br/simulados/febraban-fbb100', 'Simulado FBB100 (TopInvest)')}</td><td>Sim, conta grátis</td><td>~300 questões no site deles</td></tr>
     <tr><td>${lk('https://www.harioncamargo.com/pdf/apostila_fbb100_porHarionCamargo.pdf', 'Apostila de Harion Camargo (PDF)')}</td><td>Não</td><td>Antiga (2016–17); cite normas novas</td></tr>
@@ -493,7 +502,11 @@ function rFontes() {
    <li>${lk('https://www.planalto.gov.br/ccivil_03/leis/l9613compilado.htm', 'Lei 9.613/1998')} e ${lk('https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Circular&numero=3978', 'Circular BCB 3.978/2020')} — lavagem de dinheiro</li>
    <li>${lk('https://www.bcb.gov.br/content/estabilidadefinanceira/especialnor/Resolu%C3%A7%C3%A3o4881.pdf', 'Res. CMN 4.881/2020')} (CET), Res. CMN 3.919/2010 (tarifas), Res. CMN 3.516/2007 e 5.004/2022 (liquidação antecipada), Res. CMN 5.057/2022 (portabilidade)</li>
    <li>${lk('https://planalto.gov.br/ccivil_03/_ato2019-2022/2022/decreto/d11034.htm', 'Decreto 11.034/2022')} (SAC) e Res. CMN 4.860/2020 (Ouvidoria)</li>
-   <li>Decreto-Lei 911/1969 (alienação fiduciária), Lei 6.099/1974 e Res. CMN 2.309/1996 (leasing)</li>
+   <li>Decreto-Lei 911/1969 (alienação fiduciária); Lei 6.099/1974, Res. CMN 4.977/2021, Lei 11.649/2008 e Carta-Circular 3.248/2006 (leasing)</li>
+   <li>${lk('https://planalto.gov.br/ccivil_03/leis/LCP/Lcp105.htm', 'LC 105/2001')} (sigilo bancário), Lei 4.595/1964, Lei 6.385/1976 e LC 179/2021 (SFN)</li>
+   <li>Decreto 4.840/2003 (consignado CLT), Lei 8.112/1990 e Decreto 8.690/2016 (servidores federais), Lei 8.213/1991 (benefícios do INSS)</li>
+   <li>Decretos 6.306/2007 e 6.339/2008 (IOF), LC 116/2003 (ISS), Circular BCB 2.905/1999 (prazos mínimos)</li>
+   <li>Lei 12.414/2011 e LC 166/2019 (Cadastro Positivo), Lei 13.853/2019 (ANPD), Normativo SARB 27/2023</li>
   </ul></div>`;
 }
 
